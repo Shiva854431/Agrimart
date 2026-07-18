@@ -1,0 +1,443 @@
+/* Product Detail Styles */
+.product-detail-container {
+  padding: 30px 0;
+}
+
+/* Product Image Section */
+.product-image-section {
+  position: relative;
+}
+
+.main-image img {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.badges-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.badges-overlay .badge {
+  font-size: 0.9rem;
+  padding: 8px 15px;
+  border-radius: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Product Details */
+.product-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.harvest-info {
+  background: linear-gradient(45deg, #e8f5e8, #f0f8f0);
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid #28a745;
+}
+
+.harvest-info i {
+  font-size: 1.2rem;
+}
+
+.price-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #28a745;
+}
+
+.unit {
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin-left: 5px;
+}
+
+.quantity-selector .input-group {
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.quantity-selector .btn {
+  border-radius: 0;
+  border: none;
+  background: #e9ecef;
+  font-weight: 600;
+}
+
+.quantity-selector .form-control {
+  border: none;
+  background: #e9ecef;
+  font-weight: 600;
+  text-align: center;
+}
+
+.quantity-selector .btn:hover {
+  background: #dee2e6;
+}
+
+.add-to-cart .btn-success {
+  background: linear-gradient(45deg, #28a745, #20c997);
+  border: none;
+  font-weight: 600;
+  padding: 15px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.add-to-cart .btn-success:hover {
+  background: linear-gradient(45deg, #218838, #1ea085);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+}
+
+/* Farm Story Section */
+.farm-story {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 25px;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.farmer-profile {
+  color: #495057;
+}
+
+.farmer-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #28a745;
+}
+
+.farmer-info h6 {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.certifications .badge {
+  font-size: 0.75rem;
+}
+
+.farmer-story-text {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  border-left: 4px solid #28a745;
+}
+
+/* Reviews Section */
+.reviews-section {
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 15px;
+  margin-top: 40px;
+}
+
+.review-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  height: 100%;
+}
+
+.rating {
+  color: #ffc107;
+}
+
+.rating i {
+  font-size: 0.9rem;
+}
+
+/* Related Products */
+.related-products {
+  margin-top: 50px;
+}
+
+.related-product-card {
+  border: none;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.related-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.related-product-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.related-product-card .card-body {
+  padding: 20px;
+}
+
+.related-product-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+/* Quality Badges */
+.badge-warning {
+  background: linear-gradient(45deg, #ffc107, #ff9800) !important;
+}
+
+.badge-primary {
+  background: linear-gradient(45deg, #007bff, #0056b3) !important;
+}
+
+.badge-success {
+  background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.badge-info {
+  background: linear-gradient(45deg, #17a2b8, #138496) !important;
+}
+
+.badge-secondary {
+  background: linear-gradient(45deg, #6c757d, #545b62) !important;
+}
+
+/* Freshness Indicators */
+.badge.bg-success {
+  background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.badge.bg-info {
+  background: linear-gradient(45deg, #17a2b8, #138496) !important;
+}
+
+.badge.bg-primary {
+  background: linear-gradient(45deg, #007bff, #0056b3) !important;
+}
+
+.badge.bg-warning {
+  background: linear-gradient(45deg, #ffc107, #ff9800) !important;
+}
+
+.badge.bg-secondary {
+  background: linear-gradient(45deg, #6c757d, #545b62) !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .product-detail-container {
+    padding: 20px 0;
+  }
+  
+  .product-title {
+    font-size: 2rem;
+  }
+  
+  .price {
+    font-size: 2rem;
+  }
+  
+  .main-image img {
+    max-height: 300px;
+  }
+  
+  .badges-overlay {
+    top: 10px;
+    right: 10px;
+  }
+  
+  .badges-overlay .badge {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+  
+  .farm-story {
+    padding: 20px;
+  }
+  
+  .farmer-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .reviews-section {
+    padding: 20px;
+  }
+}
+
+/* Loading State */
+.spinner-border.text-success {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
+}
+
+/* Animation for product cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.related-product-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Hover Effects */
+.main-image:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Button Styles */
+.btn-outline-success {
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.btn-outline-success:hover {
+  background: #28a745;
+  border-color: #28a745;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Section Headers */
+h4 {
+  font-weight: 700;
+  color: #2c3e50;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+h4::after {
+  content: '';
+  position: empty;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(45deg, #28a745, #20c997);
+  border-radius: 2px;
+}
+
+/* Description Section */
+.description {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #28a745;
+}
+
+.description h5 {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* Quantity Available */
+.text-muted {
+  color: #6c757d !important;
+}
+
+/* Success Message */
+.alert-success {
+  background: linear-gradient(45deg, #d4edda, #c3e6cb);
+  border: none;
+  border-radius: 10px;
+}
+
+/* Action Buttons */
+.action-buttons {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+}
+
+.action-buttons .d-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.action-buttons .btn {
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 15px 20px;
+  transition: all 0.3s ease;
+}
+
+.action-buttons .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Alert Messages */
+.alert-info {
+  background: linear-gradient(45deg, #d1ecf1, #bee5eb);
+  border: none;
+  border-radius: 10px;
+}
+
+.alert-warning {
+  background: linear-gradient(45deg, #fff3cd, #ffeeba);
+  border: none;
+  border-radius: 10px;
+}
+
+.alert-link {
+  color: #856404;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.alert-link:hover {
+  color: #533f03;
+}
+
+/* Mobile Responsive for Action Buttons */
+@media (max-width: 768px) {
+  .action-buttons .d-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .action-buttons .btn {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+}

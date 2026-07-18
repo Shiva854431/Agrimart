@@ -2,6 +2,9 @@ import React, { useState, useEffect } from "react";
 import Layout from "./../components/Layout/Layout";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/auth";
+import { useCart } from "../context/cart";
+import toast from "react-hot-toast";
 import "../styles/ProductDetailsStyles.css";
 
 const ProductDetails = () => {
@@ -9,6 +12,8 @@ const ProductDetails = () => {
   const navigate = useNavigate();
   const [product, setProduct] = useState({});
   const [relatedProducts, setRelatedProducts] = useState([]);
+  const [auth, setAuth] = useAuth();
+  const [cart, setCart] = useCart();
 
   //initalp details
   useEffect(() => {
@@ -37,6 +42,37 @@ const ProductDetails = () => {
       console.log(error);
     }
   };
+
+  // Add to cart function with role protection
+  const addToCart = (product) => {
+    // Check if user is logged in and is a consumer
+    if (!auth?.user) {
+      toast.error("Please login to add products to cart");
+      navigate("/login");
+      return;
+    }
+
+    if (auth?.user?.role === 1) {
+      toast.error("Farmers cannot add products to cart. This feature is for consumers only.");
+      return;
+    }
+
+    let existingCart = [...cart];
+    const existingProductIndex = existingCart.findIndex(item => item._id === product._id);
+    
+    if (existingProductIndex !== -1) {
+      existingCart[existingProductIndex].quantity += 1;
+    } else {
+      existingCart.push({
+        ...product,
+        quantity: 1
+      });
+    }
+    
+    setCart(existingCart);
+    localStorage.setItem('cart', JSON.stringify(existingCart));
+    toast.success(`${product.name} added to cart!`);
+  };
   return (
     <Layout>
       <div className="row container product-details">
@@ -62,7 +98,30 @@ const ProductDetails = () => {
             })}
           </h6>
           <h6>Category : {product?.category?.name}</h6>
-          <button class="btn btn-secondary ms-1">ADD TO CART</button>
+          
+          {/* Role-based Add to Cart Button */}
+          {auth?.user && auth?.user?.role === 0 && (
+            <button className="btn btn-secondary ms-1" onClick={() => addToCart(product)}>
+              ADD TO CART
+            </button>
+          )}
+          
+          {/* Farmer Notice */}
+          {auth?.user?.role === 1 && (
+            <div className="alert alert-info mt-3">
+              <i className="fas fa-info-circle me-2"></i>
+              <strong>Farmer View:</strong> You are viewing this product as a farmer. 
+              Only consumers can purchase products using the "Add to Cart" button.
+            </div>
+          )}
+          
+          {/* Guest Notice */}
+          {!auth?.user && (
+            <div className="alert alert-warning mt-3">
+              <i className="fas fa-exclamation-triangle me-2"></i>
+              <strong>Please Login:</strong> <a href="/login" className="alert-link">Login as a consumer</a> to purchase this product.
+            </div>
+          )}
         </div>
       </div>
       <hr />

@@ -13,8 +13,14 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const  auth = getAuth(app);
-const  provider = new GoogleAuthProvider();
+const auth = getAuth(app);
+
+// For development, you might need to set the auth settings
+if (window.location.hostname === 'localhost') {
+  auth.settings.appVerificationDisabledForTesting = true;
+}
+
+const provider = new GoogleAuthProvider();
 
 export{auth,provider};
 

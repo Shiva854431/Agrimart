@@ -17,7 +17,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("/api/v1/auth/login", {
+      const res = await axios.post("http://localhost:8080/api/v1/auth/login", {
         email,
         password,
       });
@@ -34,12 +34,17 @@ const Login = () => {
         toast.error(res.data.message);
       }
     } catch (error) {
-      console.log(error);
-      toast.error("Something went wrong");
+      console.log("Login error:", error);
+      if (error.response) {
+        console.log("Error response:", error.response.data);
+        toast.error(error.response.data.message || "Login failed");
+      } else {
+        toast.error("Something went wrong");
+      }
     }
   };
   return (
-    <Layout title="Register - Ecommer App">
+    <Layout title="Register - ArovaStore App">
       <div className="form-container " style={{ minHeight: "90vh" }}>
         <form onSubmit={handleSubmit}>
           <h4 className="title">LOGIN FORM</h4>

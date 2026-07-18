@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: true,
+      required: false,
       trim: true,
     },
     email: {
@@ -14,23 +14,31 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: true,
+      required: false,
     },
     phone: {
       type: String,
-      required: true,
+      required: false,
     },
     address: {
       type: {},
-      required: true,
+      required: false,
     },
     answer: {
       type: String,
-      required: true,
+      required: false,
     },
     role: {
       type: Number,
       default: 0,
+    },
+    otp: {
+      type: Number,
+      required: false,
+    },
+    otpExpiry: {
+      type: Number,
+      required: false,
     },
   },
   { timestamps: true }

@@ -37,7 +37,7 @@ const Header = () => {
           </button>
           <div className="collapse navbar-collapse" id="navbarTogglerDemo01">
             <Link to="/" className="navbar-brand">
-            🌱 AgriMart
+            🌱 ArovaStore
             </Link>
             <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
               <SearchInput />
@@ -61,7 +61,7 @@ const Header = () => {
                     </Link>
                   </li>
                   {categories?.map((c) => (
-                    <li>
+                    <li key={c._id}>
                       <Link
                         className="dropdown-item"
                         to={`/category/${c.slug}`}
@@ -99,16 +99,63 @@ const Header = () => {
                       {auth?.user?.name}
                     </NavLink>
                     <ul className="dropdown-menu">
+                      {/* Dashboard link based on role */}
                       <li>
                         <NavLink
                           to={`/dashboard/${
-                            auth?.user?.role === 1 ? "admin" : "user"
+                            auth?.user?.role === 1 ? "farmer" : "user"
                           }`}
                           className="dropdown-item"
                         >
-                          Dashboard
+                          {auth?.user?.role === 1 ? "🚜 My Products" : "👤 Dashboard"}
                         </NavLink>
                       </li>
+                      
+                      {/* Farmer-specific links */}
+                      {auth?.user?.role === 1 && (
+                        <>
+                          <li>
+                            <NavLink
+                              to="/dashboard/farmer"
+                              className="dropdown-item"
+                            >
+                              🚜 My Products
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/dashboard/farmer/upload"
+                              className="dropdown-item"
+                            >
+                              📱 Upload New Product
+                            </NavLink>
+                          </li>
+                        </>
+                      )}
+                      
+                      {/* Consumer-specific links */}
+                      {auth?.user?.role !== 1 && (
+                        <>
+                          <li>
+                            <NavLink
+                              to="/dashboard/user/orders"
+                              className="dropdown-item"
+                            >
+                              📦 My Orders
+                            </NavLink>
+                          </li>
+                          <li>
+                            <NavLink
+                              to="/dashboard/user/profile"
+                              className="dropdown-item"
+                            >
+                              👤 Profile
+                            </NavLink>
+                          </li>
+                        </>
+                      )}
+                      
+                      <li><hr className="dropdown-divider" /></li>
                       <li>
                         <NavLink
                           onClick={handleLogout}
@@ -122,13 +169,17 @@ const Header = () => {
                   </li>
                 </>
               )}
-              <li className="nav-item">
-                <NavLink to="/cart" className="nav-link">
-                  <Badge count={cart?.length} showZero offset={[10, -5]}>
-                    Cart
-                  </Badge>
-                </NavLink>
-              </li>
+              
+              {/* Cart - Only for consumers (role = 0) */}
+              {auth?.user && auth?.user?.role === 0 && (
+                <li className="nav-item">
+                  <NavLink to="/cart" className="nav-link">
+                    <Badge count={cart?.length} showZero offset={[10, -5]}>
+                      🛒 Cart
+                    </Badge>
+                  </NavLink>
+                </li>
+              )}
             </ul>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Checkbox, Radio } from "antd";
 import { Prices } from "../components/Prices";
 import { useCart } from "../context/cart";
+import { useAuth } from "../context/auth";
 import axios from "axios";
 import toast from "react-hot-toast";
 import Layout from "./../components/Layout/Layout";
@@ -11,6 +12,7 @@ import "../styles/Homepage.css";
 
 const HomePage = () => {
   const navigate = useNavigate();
+  const [auth, setAuth] = useAuth();
   const [cart, setCart] = useCart();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -24,18 +26,48 @@ const HomePage = () => {
   const getAllCategory = async () => {
     try {
       const { data } = await axios.get("/api/v1/category/get-category");
-      if (data?.success) {
-        setCategories(data?.category);
-      }
+      setCategories(data?.category);
     } catch (error) {
       console.log(error);
     }
+  };
+
+  // Add to cart function with role protection
+  const addToCart = (product) => {
+    // Check if user is logged in and is a consumer
+    if (!auth?.user) {
+      toast.error("Please login to add products to cart");
+      navigate("/login");
+      return;
+    }
+
+    if (auth?.user?.role === 1) {
+      toast.error("Farmers cannot add products to cart. This feature is for consumers only.");
+      return;
+    }
+
+    let existingCart = [...cart];
+    const existingProductIndex = existingCart.findIndex(item => item._id === product._id);
+    
+    if (existingProductIndex !== -1) {
+      existingCart[existingProductIndex].quantity += 1;
+    } else {
+      existingCart.push({
+        ...product,
+        quantity: 1
+      });
+    }
+    
+    setCart(existingCart);
+    localStorage.setItem('cart', JSON.stringify(existingCart));
+    toast.success(`${product.name} added to cart!`);
   };
 
   useEffect(() => {
     getAllCategory();
     getTotal();
   }, []);
+
   //get products
   const getAllProducts = async () => {
     try {
@@ -107,18 +139,7 @@ const HomePage = () => {
     }
   };
   return (
-    <Layout title={"ALL Products - Best offers "}>
-      {/* banner image */}
-      <img
-        src="/images/farm3.jpg"
-        className="banner-img"
-        alt="bannerimage"
-        width={"100%"}
-      />
-      {/* banner image */}
-
-
-      
+    <Layout title={"All Products - Best offers "}>
       <div className="container-fluid row mt-3 home-page">
         <div className="col-md-3 filters">
           <h4 className="text-center">Filter By Category</h4>
@@ -182,19 +203,32 @@ const HomePage = () => {
                     >
                       More Details
                     </button>
-                    <button
-                      className="btn btn-dark ms-1"
-                      onClick={() => {
-                        setCart([...cart, p]);
-                        localStorage.setItem(
-                          "cart",
-                          JSON.stringify([...cart, p])
-                        );
-                        toast.success("Item Added to cart");
-                      }}
-                    >
-                      ADD TO CART
-                    </button>
+                    
+                    {/* Role-based Add to Cart Button */}
+                    {auth?.user && auth?.user?.role === 0 && (
+                      <button
+                        className="btn btn-dark ms-1"
+                        onClick={() => addToCart(p)}
+                      >
+                        ADD TO CART
+                      </button>
+                    )}
+                    
+                    {/* Farmer Notice */}
+                    {auth?.user?.role === 1 && (
+                      <small className="text-muted d-block mt-1">
+                        <i className="fas fa-info-circle me-1"></i>
+                        Farmers cannot purchase products
+                      </small>
+                    )}
+                    
+                    {/* Guest Notice */}
+                    {!auth?.user && (
+                      <small className="text-muted d-block mt-1">
+                        <i className="fas fa-exclamation-triangle me-1"></i>
+                        <a href="/login">Login to purchase</a>
+                      </small>
+                    )}
                   </div>
                 </div>
               </div>
